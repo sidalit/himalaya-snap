@@ -9,28 +9,24 @@ description: |
   deletes messages over IMAP, SMTP, JMAP, the Gmail and Microsoft Graph APIs,
   and local Maildir and mbox folders, with multiple accounts in one TOML file.
 
-  Run himalaya without a configuration to start the setup wizard, which
-  discovers your provider's servers from your email address.
+  **Getting started**
 
-  **Examples**
+  The first run starts a setup wizard, which discovers the servers of your
+  provider from your email address:
 
      himalaya
      himalaya envelope list
      himalaya message read 42
 
-  **Passwords**
+  **Access**
 
-  The snap includes secret-tool, so a password command can read your desktop
-  keyring after you connect the password-manager-service interface:
+  Himalaya can use Maildir and mbox folders in your home directory. To keep
+  passwords in your desktop keyring with the included himalaya.secret-tool
+  command, run:
 
      sudo snap connect himalaya:password-manager-service
 
-  **File access**
-
-  Himalaya can use Maildir and mbox folders in your home directory. To also
-  use removable media (/media, /mnt), run:
-
-     sudo snap connect himalaya:removable-media
+  Password commands cannot start other programs installed on your system.
 license: MIT OR Apache-2.0
 grade: stable
 confinement: strict
